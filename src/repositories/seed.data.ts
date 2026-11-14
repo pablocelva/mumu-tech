@@ -3,21 +3,29 @@ import type { ContentItem, ContentCategory, SectionContent, WorkshopItem, Servic
 export const INITIAL_SECTION_CONTENTS: Record<ContentCategory, SectionContent> = {
   educativa: {
     category: 'educativa',
-    title: 'TALLERES EDUCATIVOS',
+    title: 'TALLERES',
+    // title: 'TALLERES EDUCATIVOS',
     descriptions: [
-      'En esta sección encontrarás nuestros talleres prácticos donde construyes tus propios instrumentos y efectos de audio desde cero. No necesitas experiencia previa en electrónica ni ingeniería para comenzar: te enseñamos desde cómo tomar el cautín hasta cómo entender el flujo de la señal de audio.',
-      'Todos los talleres incluyen los componentes electrónicos seleccionados (transistores vintage, potenciómetros Alpha, jacks Neutrik, gabinetes de aluminio perforados) y te llevas a casa tu pedal o sintetizador 100% funcional y terminado.',
-      'Los cupos son reducidos (máximo 8 a 10 personas por sesión) para garantizar una atención personalizada en cada banco de trabajo.',
+      // 'En esta sección encontrarás nuestros talleres prácticos donde construyes tus propios instrumentos y efectos de audio desde cero. No necesitas experiencia previa en electrónica ni ingeniería para comenzar: te enseñamos desde cómo tomar el cautín hasta cómo entender el flujo de la señal de audio.',
+      // 'Todos los talleres incluyen los componentes electrónicos seleccionados (transistores vintage, potenciómetros Alpha, jacks Neutrik, gabinetes de aluminio perforados) y te llevas a casa tu pedal o sintetizador 100% funcional y terminado.',
+      // 'Los cupos son reducidos (máximo 8 a 10 personas por sesión) para garantizar una atención personalizada en cada banco de trabajo.',
+      // 'Talleres de fabricación de pedales, sintetizadores y electrónica musical. Los talleres de introducción se dictan todos los fines de semana, no se requieren conocimientos previos e incluyen todos los materiales necesarios para que te lleves un equipo funcional y armado por ti. Una vez por mes se realiza un taller de mayor complejidad para personas que hayan asistido a talleres previamente, o que tengan conocimientos de electrónica. ',
+      // 'Talleres de fabricación de pedales, sintetizadores y electrónica musical.',
+      // 'Los talleres de introducción se dictan todos los fines de semana, no se requieren conocimientos previos e incluyen todos los materiales necesarios para que te lleves un equipo funcional y armado por ti. ',
+      'Talleres de fabricación de pedales, sintetizadores y electrónica musical. Los talleres de introducción se dictan todos los fines de semana, no se requieren conocimientos previos e incluyen todos los materiales necesarios para que te lleves un equipo funcional y armado por ti. ',
+      'Una vez por mes se realiza un taller de mayor complejidad para personas que hayan asistido a talleres previamente, o que tengan conocimientos de electrónica. ',
     ],
     updatedAt: '2026-11-05T12:00:00Z',
   },
   servicios: {
     category: 'servicios',
-    title: 'SERVICIOS TÉCNICOS & MODS',
+    title: 'SERVICIO TÉCNICO Y MODIFICACIONES',
+    // title: 'SERVICIOS TÉCNICOS & MODS',
     descriptions: [
-      '¿Tu pedal favorito mete ruido, mete zumbido o dejó de encender? ¿Quieres modificar la respuesta de tu distorsión clásica o adaptar un pedal vintage a 9V estándar? Ofrecemos diagnóstico transparente y reparación a nivel de componente.',
-      'Trabajamos con componentes de alta fidelidad, estaño con plata para máxima conductividad y realizamos pruebas exhaustivas de señal en osciloscopio y amplificador antes de cada entrega.',
-      'Aceptamos envíos desde todo el país y entregas directas en taller previa coordinación.',
+      'Servicio de reparación y modificación de equipos musicales electrónicos. Se reciben pedales, sintetizadores, teclados en general, amplificadores y equipos musicales en general. Aceptamos envíos desde todo el país y entregas directas en taller.',
+      // '¿Tu pedal favorito mete ruido, mete zumbido o dejó de encender? ¿Quieres modificar la respuesta de tu distorsión clásica o adaptar un pedal vintage a 9V estándar? Ofrecemos diagnóstico transparente y reparación a nivel de componente.',
+      // 'Trabajamos con componentes de alta fidelidad, estaño con plata para máxima conductividad y realizamos pruebas exhaustivas de señal en osciloscopio y amplificador antes de cada entrega.',
+      // 'Aceptamos envíos desde todo el país y entregas directas en taller previa coordinación.',
     ],
     updatedAt: '2026-11-05T12:00:00Z',
   },
@@ -39,7 +47,10 @@ export const INITIAL_WORKSHOPS: WorkshopItem[] = [
     code: '001',
     title: 'TALLER INICIAL DE FABRICACIÓN DE PEDALES',
     slug: 'taller-inicial-fabricacion-pedales',
-    summary: 'Arma el circuito Electra Distortion desde cero, analízalo y aprende distintos acercamientos a la construcción de pedales. Pensado para personas sin conocimientos previos o iniciándose en la electrónica.',
+    summary: [
+      'El taller consiste en armar el pedal Electra Distortion, y en el proceso aprender acerca de los componentes y desarrollar una buena técnica para soldar. ',
+      'Está pensado para personas sin conocimientos o iniciándose en la electrónica. Incluye todos los componentes necesarios y una caja metálica perforada.',
+    ],
     description: [
       'El taller consistirá en armar el circuito Electra Distortion, analizarlo y aprender distintos acercamientos a la construcción de pedales.',
       'Incluye todos los componentes necesarios para armar el pedal y una caja metálica ya perforada; dependiendo de la selección de componentes puede ir desde un overdrive a un fuzz.',
@@ -60,18 +71,18 @@ export const INITIAL_WORKSHOPS: WorkshopItem[] = [
     stages: [
       {
         step: 'ETAPA 01',
-        title: 'Análisis del Circuito y Elección de Componentes',
-        description: 'Revisión práctica de cómo funciona el Electra Distortion y prueba de componentes (como diodos de recorte) para definir si tu unidad apuntará hacia un overdrive abierto o un fuzz más saturado.',
+        title: 'Primer acercamiento a los componentes y análisis del circuito',
+        description: 'Aprenderás a reconocer los componentes, sus características y entender su función en el circuito.',
       },
       {
         step: 'ETAPA 02',
-        title: 'Introducción a la Soldadura y Armado de Placa',
-        description: 'Práctica guiada con cautín desde cero, identificación de valores y polaridades, y soldadura completa del circuito en placa.',
+        title: 'Introducción a soldar y armado del circuito',
+        description: 'Aprenderás técnicas para soldar, precauciones básicas, buenas prácticas y errores comunes.',
       },
       {
         step: 'ETAPA 03',
-        title: 'Cableado en Caja Metálica y Prueba de Sonido',
-        description: 'Montaje de potenciómetro, jacks de audio/alimentación, LED y footswitch en la caja metálica ya perforada, cerrando con prueba en amplificador.',
+        title: 'Prueba del circuito, depuración de errores y posibles modificaciones',
+        description: 'Aprenderás el proceso de diagnóstico de problemas en un circuito y como modificar el circuito o sus componentes cambia el sonido.',
       },
     ],
     learningOutcomes: [
@@ -695,7 +706,8 @@ export const INITIAL_SERVICES: ServiceItem[] = [
   {
     id: 'srv-ticket-001',
     code: '003',
-    title: 'REPARACIONES DE EQUIPOS',
+    title: 'SOLICITAR DIAGNÓSTICO',
+    // title: 'REPARACIONES DE EQUIPOS',
     slug: 'reparaciones-sistema-ticket',
     summary: 'Ingreso mediante ticket numerado para diagnóstico, cotización y reparación de pedales de efectos y equipos electrónicos musicales.',
     description: 'Servicio de revisión y reparación electrónica para pedales de efectos, fuentes de poder y equipos de audio mediante sistema de ticket. Al completar el formulario con la marca, modelo y síntomas de tu equipo, se genera automáticamente un número único de ticket y se envía un correo con el comprobante, los valores referenciales de revisión y las indicaciones para coordinar la entrega y cotización final.',
@@ -738,9 +750,12 @@ export const INITIAL_SERVICES: ServiceItem[] = [
   {
     id: 'srv-ticket-002',
     code: '004',
-    title: 'MODIFICACIONES DE PEDALES',
+    title: 'MODIFICACIONES',
+    // title: 'MODIFICACIONES DE PEDALES',
     slug: 'modificaciones-de-pedales',
-    summary: 'Ingreso mediante ticket para modificaciones habituales de sonido y circuito en pedales clásicos como Boss DS-1, Boss BD-2 Blues Driver, SD-1 y similares.',
+    summary: 'Modificaciones para pedales de diversas marcas. Si tu pedal no está en la lista y quieres modificarle algo, es conversable.',
+    // Dropdown con pedales. 
+    // summary: 'Ingreso mediante ticket para modificaciones habituales de sonido y circuito en pedales clásicos como Boss DS-1, Boss BD-2 Blues Driver, SD-1 y similares.',
     description: 'Servicio de modificación electrónica con sistema de ticket enfocado en mejoras clásicas para pedales comerciales (por ejemplo Boss DS-1, Boss BD-2 Blues Driver, Boss SD-1, Ibanez Tube Screamer o ProCo RAT en versiones de placa tradicional). Al completar el formulario indicando el modelo de tu pedal y la mejora que buscas, se genera automáticamente tu número de ticket y recibes por correo los valores referenciales, verificación de compatibilidad e información de cotización.',
     category: 'servicios',
     imageUrl: 'https://images.unsplash.com/photo-1751887687425-64b20d82f344?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',

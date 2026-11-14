@@ -1,6 +1,6 @@
 export interface SeoMetadataProps {
   title?: string;
-  description?: string;
+  description?: string[] | string;
   canonical?: string;
   image?: string;
   type?: 'website' | 'article' | 'profile';

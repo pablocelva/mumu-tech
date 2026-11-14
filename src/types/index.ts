@@ -14,7 +14,7 @@ export interface BaseItem {
   code: string; // e.g. "001", "002"
   title: string;
   slug: string;
-  summary: string;
+  summary: string[] | string;
   description: ItemDescription;
   category: ContentCategory;
   imageUrl: string;

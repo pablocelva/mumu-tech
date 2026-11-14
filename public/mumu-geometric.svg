@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="224" viewBox="0 0 528 112" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">mumu — geometric</title>
+  <desc id="desc">Symmetric mumu lettering with three identical semicircular arches per m, straight vertical stems, uniform strokes, and equal letter spacing. Each u uses the same arch rotated 180 degrees. Transparent background; editable vector paths.</desc>
+  <metadata>last_touched: 01-11-2026</metadata>
+  <g stroke="#93DB9A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path id="m-first" d="M24 84 V52 A24 24 0 0 1 72 52 V84 M72 52 A24 24 0 0 1 120 52 V84 M120 52 A24 24 0 0 1 168 52 V84"/>
+    <path id="u-first" d="M200 28 V60 A24 24 0 0 0 248 60 V28"/>
+    <path id="m-second" d="M280 84 V52 A24 24 0 0 1 328 52 V84 M328 52 A24 24 0 0 1 376 52 V84 M376 52 A24 24 0 0 1 424 52 V84"/>
+    <path id="u-second" d="M456 28 V60 A24 24 0 0 0 504 60 V28"/>
+  </g>
+</svg>
