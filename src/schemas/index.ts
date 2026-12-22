@@ -36,12 +36,20 @@ export const ItemDescriptionSchema = z.union([
     .max(20, 'Máximo 20 puntos en la descripción'),
 ]);
 
+export const ItemSummarySchema = z.union([
+  z.string().trim().min(10, 'El resumen debe tener al menos 10 caracteres').max(500),
+  z
+    .array(z.string().trim().min(5, 'Cada punto del resumen debe tener al menos 5 caracteres').max(500))
+    .min(1, 'Debes incluir al menos un punto en el resumen')
+    .max(10, 'Máximo 10 puntos en el resumen'),
+]);
+
 export const BaseItemSchema = z.object({
   id: z.string().min(1, 'El ID es requerido').max(100),
   code: z.string().regex(/^\d{3}$/, 'El código debe tener 3 dígitos (ej: 001)'),
   title: z.string().min(3, 'El título debe tener al menos 3 caracteres').max(180),
   slug: z.string().min(2, 'El slug es requerido').max(180),
-  summary: z.string().min(10, 'El resumen debe tener al menos 10 caracteres').max(500),
+  summary: ItemSummarySchema,
   description: ItemDescriptionSchema,
   category: CategoryEnum,
   imageUrl: SafeImageUrlSchema,

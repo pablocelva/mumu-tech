@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Tests & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck (Astro & TypeScript)
+        run: pnpm run typecheck
+
+      - name: Unit & integration tests with coverage
+        run: pnpm run test:coverage
+
+      - name: Publish coverage summary
+        if: always() && hashFiles('coverage/coverage-summary.json') != ''
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("fs");
+            const summary = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8")).total;
+            const rows = [
+              ["Statements", summary.statements],
+              ["Branches", summary.branches],
+              ["Functions", summary.functions],
+              ["Lines", summary.lines],
+            ];
+            let md = "## Test Coverage Summary\n\n";
+            md += "| Metric | Covered | Total | Coverage |\n";
+            md += "| --- | ---: | ---: | ---: |\n";
+            for (const [label, m] of rows) {
+              md += `| ${label} | ${m.covered} | ${m.total} | **${m.pct}%** |\n`;
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          '
+
+      - name: Upload HTML coverage report
+        if: always() && hashFiles('coverage/index.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      - name: Verify production build
+        run: pnpm run build

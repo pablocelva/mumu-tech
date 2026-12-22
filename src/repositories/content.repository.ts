@@ -83,7 +83,7 @@ class ContentRepository {
 
     if (supabase && isSupabaseConfigured()) {
       try {
-        await supabase.from('content_items').upsert(item);
+        await supabase.from('content_items').upsert(item as unknown as Record<string, unknown>);
       } catch (err) {
         console.error('Supabase upsert failed:', err);
       }

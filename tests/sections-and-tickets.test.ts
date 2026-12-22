@@ -50,7 +50,7 @@ describe('CMS Editable Section Descriptions & Service Repair Tickets Suite', () 
         url: new URL('http://localhost/api/sections?category=servicios'),
       } as any);
       const oneJson = await getOneRes.json();
-      expect(oneJson.data.title).toBe('SERVICIOS TÉCNICOS & MODS');
+      expect(oneJson.data.title).toBe('SERVICIO TÉCNICO Y MODIFICACIONES');
 
       // Block unauthorized PUT
       const unauthReq = new Request('http://localhost/api/sections', {
