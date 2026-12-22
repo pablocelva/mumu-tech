@@ -31,7 +31,7 @@ const [sectionContent, workshops] = await Promise.all([
         <Card
           item={workshop}
           ctaText="VER TALLER E INSCRIBIRME →"
-          ctaHref={`/educativa/${workshop.slug}`}
+          ctaHref={`/talleres/${workshop.slug}`}
           priority={idx === 0}
           eager={idx < 2}
         />

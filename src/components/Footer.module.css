@@ -29,22 +29,16 @@
 }
 
 .logo {
-  font-family: 'Impact', 'Arial Black', sans-serif;
-  font-size: 1.8rem;
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: linear-gradient(135deg, #a3f7bf 0%, #b8c0ff 50%, #f7b2bd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: inline-block;
-  transform: skewX(-6deg);
-  padding-right: 0.35em;
-  padding-left: 0.05em;
-  padding-block: 0.1em;
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.logoImg {
+  display: block;
+  height: 26px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(147, 219, 154, 0.22));
 }
 
 .tagline {
@@ -76,7 +70,7 @@
 }
 
 .linkItem a:hover {
-  color: #00f0ff;
+  color: var(--color-accent-mint);
 }
 
 .socialBadges {
@@ -97,13 +91,13 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .socialBtn:hover {
-  background: rgba(0, 240, 255, 0.15);
-  border-color: #00f0ff;
-  color: #00f0ff;
+  background: rgba(147, 219, 154, 0.14);
+  border-color: var(--color-accent-mint);
+  color: var(--color-accent-mint);
 }
 
 .bottomBar {

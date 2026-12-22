@@ -147,11 +147,11 @@ const { initialInterest = 'taller' } = Astro.props;
           form.reset();
         } else {
           statusDiv.style.cssText = 'display: block; background: rgba(255, 42, 133, 0.15); border: 1px solid #ff2a85; color: #ff94c2; padding: 1rem; margin-bottom: 1rem; border-radius: 2px; font-family: monospace;';
-          statusDiv.textContent = '⚠ ' + (result.error || 'Hubo un error al procesar el envío. Revisa los datos.');
+          statusDiv.textContent = '[!] ' + (result.error || 'Hubo un error al procesar el envío. Revisa los datos.');
         }
       } catch {
         statusDiv.style.cssText = 'display: block; background: rgba(255, 42, 133, 0.15); border: 1px solid #ff2a85; color: #ff94c2; padding: 1rem; margin-bottom: 1rem; border-radius: 2px; font-family: monospace;';
-        statusDiv.textContent = '⚠ Error de conexión. Intenta nuevamente o contáctame por WhatsApp.';
+        statusDiv.textContent = '[!] Error de conexión. Intenta nuevamente o contáctame por WhatsApp.';
       } finally {
         submitBtn.removeAttribute('disabled');
         submitBtn.textContent = 'ENVIAR MENSAJE / POSTULAR';

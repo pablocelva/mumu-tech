@@ -6,7 +6,17 @@ import styles from './Footer.module.css';
   <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
     <div class={styles.grid}>
       <div class={styles.brandCol}>
-        <span class={styles.logo}>MUMU TECH</span>
+        <a href="/" class={styles.logo} aria-label="Mumu Tech Inicio">
+          <img
+            src="/mumu-geometric.svg"
+            alt="Mumu Tech"
+            width="132"
+            height="28"
+            class={styles.logoImg}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
         <p class={styles.tagline}>
           Laboratorio de instrumentos musicales electrónicos. Servicio técnico, fabricación a pedido y talleres educativos de electrónica musical.
         </p>
@@ -15,9 +25,9 @@ import styles from './Footer.module.css';
       <div>
         <h2 class={styles.colTitle}>Secciones</h2>
         <ul class={styles.linkList}>
-          <li class={styles.linkItem}><a href="/talleres">Talleres & Educación</a></li>
-          <li class={styles.linkItem}><a href="/servicios">Servicio Técnico & Mods</a></li>
-          <li class={styles.linkItem}><a href="/cosas-interesantes">Cosas Interesantes & DIY</a></li>
+          <li class={styles.linkItem}><a href="/talleres">Talleres</a></li>
+          <li class={styles.linkItem}><a href="/servicios">Servicio Técnico</a></li>
+          <li class={styles.linkItem}><a href="/cosas-interesantes">Cosas Interesantes</a></li>
           <li class={styles.linkItem}><a href="/contacto">Contacto</a></li>
         </ul>
       </div>

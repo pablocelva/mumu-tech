@@ -115,12 +115,12 @@ const { idPrefix = 'newsletter', class: className = '' } = Astro.props;
           } else {
             statusDiv.className = `${baseClass} ${errorClass}`;
             statusDiv.style.display = 'block';
-            statusDiv.textContent = '⚠ ' + (result.error || 'Ingresa un correo válido.');
+            statusDiv.textContent = '[!] ' + (result.error || 'Ingresa un correo válido.');
           }
         } catch {
           statusDiv.className = `${baseClass} ${errorClass}`;
           statusDiv.style.display = 'block';
-          statusDiv.textContent = '⚠ Error de conexión. Intenta nuevamente.';
+          statusDiv.textContent = '[!] Error de conexión. Intenta nuevamente.';
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = originalText || 'SUSCRIBIRME';

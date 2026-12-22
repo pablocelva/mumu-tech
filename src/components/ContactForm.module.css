@@ -34,8 +34,7 @@
   padding: 0.75rem 1rem;
   border-radius: 2px;
   font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .select option {
@@ -43,8 +42,10 @@
   color: #f2f2f7;
 }
 
-.input:focus, .select:focus, .textarea:focus {
-  border-color: #00f0ff;
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 2px;
+  border-color: var(--color-accent-cyan);
   box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
 }
 
